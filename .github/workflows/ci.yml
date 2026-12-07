@@ -1,0 +1,16 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files exist
+        run: |
+          test -f BIZCOMPANION_MASTER_SPEC.md
+          test -f docs/AI-BRIEF.md
+          test -f models/sysml/bizcompanion.sysml
+          ls docs/04-design/adr

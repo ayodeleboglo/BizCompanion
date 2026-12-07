@@ -1,0 +1,11 @@
+@startuml
+class Founder
+class Company
+class Capability
+class ValueStream
+class Process
+Founder "1" -- "*" Company
+Company "1" -- "*" Capability
+Company "1" -- "*" ValueStream
+ValueStream "1" -- "*" Process
+@enduml

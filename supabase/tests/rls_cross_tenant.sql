@@ -1,0 +1,14 @@
+-- pgTAP outline (supabase test db). Two users, two tenants. Assert for EVERY tenant-owned table:
+-- 1. user A selects tenant B rows -> 0 rows
+-- 2. user A inserts a row with tenant B id -> RLS violation
+-- 3. viewer insert/update/delete -> denied
+-- 4. composite FK: insert activity in tenant A referencing a value_stream of tenant B -> FK violation
+-- 5. model_links with an endpoint from another tenant -> exception 'same tenant'
+-- 6. member updates model_proposals.status -> 0 rows; admin can
+-- 7. audit_log update/delete -> permission denied; connector_tokens select -> permission denied
+-- 8. anon role -> denied everywhere
+-- 9. v_activity_coverage returns only caller's tenants' rows (security_invoker)
+-- 10. coverage: new activity with no measure appears with measure_count = 0
+-- 11. portfolio advisor/co-owner/investor cannot read portfolio_snapshots
+-- 12. business_events update/delete denied; duplicate idempotency key rejected
+-- 13. user cannot grant themselves a higher role (guard still to be written)
